@@ -1,0 +1,44 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: "15s"
+  write_timeout: "15s"
+  idle_timeout: "60s"
+
+auth:
+  jwt_secret: "CHANGE-ME-TO-A-RANDOM-SECRET-AT-LEAST-32-CHARS"
+  jwt_issuer: "goAuth"
+  jwt_audience: "goAuth-clients"
+  access_expiry_min: 15
+  refresh_expiry_min: 1440
+
+password:
+  algorithm: "argon2id"
+  argon2_time: 1
+  argon2_memory: 65536
+  argon2_threads: 4
+  bcrypt_cost: 12
+
+database:
+  driver: "memory"
+  # For SQLite:  driver: "sqlite"  dsn: "goauth.db"
+  # For Postgres: driver: "postgres"  dsn: "postgres://user:pass@localhost/goauth?sslmode=disable"
+
+cors:
+  allowed_origins:
+    - "*"
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+    - "OPTIONS"
+  allowed_headers:
+    - "Authorization"
+    - "Content-Type"
+    - "X-Request-ID"
+  max_age: 300
+
+log:
+  level: "info"   # debug | info | warn | error
+  format: "json"  # json | text

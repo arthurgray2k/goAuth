@@ -1,0 +1,6 @@
+.agents/
+.claude/
+.specs/
+goAuth.exe
+*.db
+*.test
